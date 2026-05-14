@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoundationTool &mdash; All-in-One Foundation Diagnostic &amp; Layout</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">FT</div>
+      <div class="brand-title">
+        <h1>FoundationTool</h1>
+        <p>Diagnose. Measure. Lay it out. Fix the foundation.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-save" class="btn btn-ghost" type="button">Save</button>
+      <button id="btn-load" class="btn btn-ghost" type="button">Load</button>
+      <button id="btn-reset" class="btn btn-ghost btn-danger" type="button">Reset</button>
+      <button id="btn-export" class="btn btn-primary" type="button">Export Report</button>
+    </div>
+  </header>
+
+  <nav class="stepper" id="stepper">
+    <button class="step" data-step="intake">1. Intake</button>
+    <button class="step" data-step="diagnostics">2. Diagnostics</button>
+    <button class="step" data-step="measurements">3. Measurements</button>
+    <button class="step" data-step="levels">4. Level Readings</button>
+    <button class="step" data-step="analysis">5. Analysis</button>
+    <button class="step" data-step="drawing">6. Drawing</button>
+    <button class="step" data-step="instructions">7. Instructions</button>
+    <button class="step" data-step="report">8. Report</button>
+  </nav>
+
+  <main class="app-main">
+
+    <!-- ============ STEP 1: INTAKE ============ -->
+    <section class="step-panel" data-panel="intake">
+      <header class="panel-head">
+        <h2>Project Intake</h2>
+        <p>Basic project info. Everything downstream uses this.</p>
+      </header>
+
+      <div class="grid two-col">
+        <fieldset class="card">
+          <legend>Property</legend>
+          <label>Project / Job name
+            <input type="text" data-field="intake.jobName" placeholder="Smith Residence" />
+          </label>
+          <label>Address
+            <input type="text" data-field="intake.address" placeholder="123 Main St" />
+          </label>
+          <label>Inspector
+            <input type="text" data-field="intake.inspector" placeholder="Your name" />
+          </label>
+          <label>Inspection date
+            <input type="date" data-field="intake.date" />
+          </label>
+          <label>Year built
+            <input type="number" min="1800" max="2100" data-field="intake.yearBuilt" placeholder="1985" />
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Foundation Type</legend>
+          <label>Primary foundation type
+            <select data-field="intake.foundationType">
+              <option value="pier_and_beam">Pier &amp; Beam</option>
+              <option value="slab_on_grade">Slab on Grade</option>
+              <option value="crawlspace">Crawlspace (Block / Concrete Wall)</option>
+              <option value="basement">Basement</option>
+              <option value="mixed">Mixed (Slab + Pier &amp; Beam Addition)</option>
+            </select>
+          </label>
+          <label>Number of stories
+            <select data-field="intake.stories">
+              <option value="1">1</option>
+              <option value="1.5">1.5</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </label>
+          <label>Exterior wall material
+            <select data-field="intake.exterior">
+              <option value="brick">Brick veneer</option>
+              <option value="stone">Stone</option>
+              <option value="stucco">Stucco</option>
+              <option value="siding">Wood / Hardie siding</option>
+              <option value="mixed">Mixed</option>
+            </select>
+          </label>
+          <label>Soil type
+            <select data-field="intake.soil">
+              <option value="clay">Expansive clay</option>
+              <option value="sandy">Sandy</option>
+              <option value="loam">Loam</option>
+              <option value="rocky">Rocky</option>
+              <option value="fill">Fill / Unknown</option>
+            </select>
+          </label>
+          <label>Climate zone
+            <select data-field="intake.climate">
+              <option value="hot_humid">Hot &amp; Humid</option>
+              <option value="hot_dry">Hot &amp; Dry</option>
+              <option value="mixed">Mixed</option>
+              <option value="cold">Cold</option>
+            </select>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="panel-foot">
+        <button class="btn btn-primary" data-next="diagnostics" type="button">Next: Diagnostics &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP 2: DIAGNOSTICS ============ -->
+    <section class="step-panel" data-panel="diagnostics" hidden>
+      <header class="panel-head">
+        <h2>Diagnostic Checklist</h2>
+        <p>The questions a foundation engineer walks through. Yes/No, with notes.</p>
+      </header>
+      <div id="diagnostics-host"></div>
+      <div class="panel-foot">
+        <button class="btn btn-ghost" data-prev="intake" type="button">&larr; Back</button>
+        <button class="btn btn-primary" data-next="measurements" type="button">Next: Measurements &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP 3: MEASUREMENTS ============ -->
+    <section class="step-panel" data-panel="measurements" hidden>
+      <header class="panel-head">
+        <h2>Measurements</h2>
+        <p>House footprint, floor joists, beams, perimeter. The band board is calculated from the perimeter automatically.</p>
+      </header>
+
+      <div class="grid two-col">
+        <fieldset class="card">
+          <legend>House Footprint</legend>
+          <label>Length (ft) &mdash; long axis
+            <input type="number" min="0" step="0.5" data-field="measure.length" placeholder="48" />
+          </label>
+          <label>Width (ft) &mdash; short axis
+            <input type="number" min="0" step="0.5" data-field="measure.width" placeholder="32" />
+          </label>
+          <label>Shape
+            <select data-field="measure.shape">
+              <option value="rectangle">Rectangle</option>
+              <option value="L">L-shape</option>
+              <option value="T">T-shape</option>
+              <option value="U">U-shape</option>
+              <option value="irregular">Irregular</option>
+            </select>
+          </label>
+          <label>Total enclosed area (sqft, optional)
+            <input type="number" min="0" step="1" data-field="measure.areaSqft" placeholder="auto if rectangle" />
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Floor Joists</legend>
+          <label>Joist run direction
+            <select data-field="measure.joistDirection">
+              <option value="along_length">Parallel to length</option>
+              <option value="along_width">Parallel to width</option>
+            </select>
+          </label>
+          <label>Joist size
+            <select data-field="measure.joistSize">
+              <option value="2x6">2&times;6</option>
+              <option value="2x8">2&times;8</option>
+              <option value="2x10" selected>2&times;10</option>
+              <option value="2x12">2&times;12</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>Joist spacing (on-center, inches)
+            <select data-field="measure.joistSpacing">
+              <option value="12">12&Prime; O.C.</option>
+              <option value="16" selected>16&Prime; O.C.</option>
+              <option value="19.2">19.2&Prime; O.C.</option>
+              <option value="24">24&Prime; O.C.</option>
+            </select>
+          </label>
+          <label>Joist species / grade
+            <select data-field="measure.joistSpecies">
+              <option value="spf2">SPF #2</option>
+              <option value="syp2">Southern Yellow Pine #2</option>
+              <option value="df2">Douglas Fir #2</option>
+              <option value="hf2">Hem-Fir #2</option>
+              <option value="lvl">LVL</option>
+            </select>
+          </label>
+          <label>Joist length (ft) &mdash; clear span per joist
+            <input type="number" min="0" step="0.5" data-field="measure.joistLength" placeholder="auto from footprint" />
+          </label>
+          <label>Total joist count (leave blank to auto-calculate)
+            <input type="number" min="0" step="1" data-field="measure.joistCount" placeholder="auto" />
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Existing Support</legend>
+          <label>Existing beam count
+            <input type="number" min="0" step="1" data-field="measure.beamCount" placeholder="0" />
+          </label>
+          <label>Existing beam size
+            <select data-field="measure.beamSize">
+              <option value="2-2x8">(2) 2&times;8</option>
+              <option value="2-2x10">(2) 2&times;10</option>
+              <option value="3-2x10">(3) 2&times;10</option>
+              <option value="2-2x12">(2) 2&times;12</option>
+              <option value="3-2x12" selected>(3) 2&times;12</option>
+              <option value="6x6">6&times;6</option>
+              <option value="6x8">6&times;8</option>
+              <option value="steel">Steel I-beam</option>
+            </select>
+          </label>
+          <label>Existing pier count
+            <input type="number" min="0" step="1" data-field="measure.pierCount" placeholder="0" />
+          </label>
+          <label>Existing pier type
+            <select data-field="measure.pierType">
+              <option value="concrete_block">Concrete block</option>
+              <option value="poured_concrete">Poured concrete</option>
+              <option value="precast">Precast pad</option>
+              <option value="helical">Helical pile</option>
+              <option value="brick">Brick pier</option>
+              <option value="wood">Wood post (legacy)</option>
+            </select>
+          </label>
+          <label>Max allowed beam span (ft)
+            <input type="number" min="0" step="0.5" data-field="measure.maxBeamSpan" placeholder="8" />
+          </label>
+          <label>Max allowed pier spacing (ft)
+            <input type="number" min="0" step="0.5" data-field="measure.maxPierSpacing" placeholder="8" />
+          </label>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Band Board / Rim Joist</legend>
+          <label>Current band board size
+            <select data-field="measure.bandSize">
+              <option value="2x8">2&times;8</option>
+              <option value="2x10" selected>2&times;10</option>
+              <option value="2x12">2&times;12</option>
+              <option value="lvl">LVL Rim</option>
+            </select>
+          </label>
+          <label>Current band board condition
+            <select data-field="measure.bandCondition">
+              <option value="good">Good</option>
+              <option value="partial_rot">Partial rot</option>
+              <option value="major_rot">Major rot</option>
+              <option value="termite">Termite damage</option>
+              <option value="missing">Missing sections</option>
+            </select>
+          </label>
+          <div class="info-row">
+            <span>Calculated perimeter:</span>
+            <strong id="calc-perimeter">&mdash;</strong>
+          </div>
+          <div class="info-row">
+            <span>Band board needed (with 10% waste):</span>
+            <strong id="calc-band-length">&mdash;</strong>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="panel-foot">
+        <button class="btn btn-ghost" data-prev="diagnostics" type="button">&larr; Back</button>
+        <button class="btn btn-primary" data-next="levels" type="button">Next: Level Readings &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP 4: LEVEL READINGS ============ -->
+    <section class="step-panel" data-panel="levels" hidden>
+      <header class="panel-head">
+        <h2>Level Readings</h2>
+        <p>Enter elevation readings (inches relative to your zero benchmark). Use negative numbers for low spots. The grid auto-sizes from the footprint. You can shoot readings at each joist along each beam line, and slab points on a grid.</p>
+      </header>
+
+      <div class="grid two-col">
+        <fieldset class="card">
+          <legend>Reading Setup</legend>
+          <label>Reading mode
+            <select data-field="levels.mode">
+              <option value="joist">Per-joist (pier &amp; beam)</option>
+              <option value="slab">Grid (slab)</option>
+              <option value="both">Both</option>
+            </select>
+          </label>
+          <label>Benchmark location
+            <select data-field="levels.benchmark">
+              <option value="highest">Highest reading = 0</option>
+              <option value="entry">Front entry = 0</option>
+              <option value="custom">Custom point = 0</option>
+            </select>
+          </label>
+          <label>Tolerance (in) &mdash; flag deviations larger than this
+            <input type="number" min="0" step="0.125" value="0.75" data-field="levels.tolerance" />
+          </label>
+          <label>Critical threshold (in) &mdash; structural concern above this
+            <input type="number" min="0" step="0.125" value="1.5" data-field="levels.critical" />
+          </label>
+          <div class="row">
+            <button class="btn btn-ghost" id="btn-build-grid" type="button">(Re)build reading grid</button>
+            <button class="btn btn-ghost" id="btn-clear-readings" type="button">Clear readings</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend>Quick stats</legend>
+          <div class="info-row"><span>Highest point:</span><strong id="stat-high">&mdash;</strong></div>
+          <div class="info-row"><span>Lowest point:</span><strong id="stat-low">&mdash;</strong></div>
+          <div class="info-row"><span>Total deflection:</span><strong id="stat-defl">&mdash;</strong></div>
+          <div class="info-row"><span>Out of tolerance:</span><strong id="stat-oot">&mdash;</strong></div>
+          <div class="info-row"><span>Critical:</span><strong id="stat-crit">&mdash;</strong></div>
+        </fieldset>
+      </div>
+
+      <div id="levels-host"></div>
+
+      <div class="panel-foot">
+        <button class="btn btn-ghost" data-prev="measurements" type="button">&larr; Back</button>
+        <button class="btn btn-primary" data-next="analysis" type="button">Next: Analysis &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP 5: ANALYSIS ============ -->
+    <section class="step-panel" data-panel="analysis" hidden>
+      <header class="panel-head">
+        <h2>Analysis</h2>
+        <p>Computed pier placements, band board sections to replace, problem zones, and material take-off.</p>
+      </header>
+      <div id="analysis-host"></div>
+      <div class="panel-foot">
+        <button class="btn btn-ghost" data-prev="levels" type="button">&larr; Back</button>
+        <button class="btn btn-primary" data-next="drawing" type="button">Next: Drawing &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP 6: DRAWING ============ -->
+    <section class="step-panel" data-panel="drawing" hidden>
+      <header class="panel-head">
+        <h2>Foundation Drawing</h2>
+        <p>Top-down view. Exterior foundation, band board outline, floor joists (numbered), beams, existing piers, and recommended pier placements.</p>
+      </header>
+
+      <div class="drawing-toolbar">
+        <label class="inline"><input type="checkbox" data-toggle="showJoists" checked /> Joists</label>
+        <label class="inline"><input type="checkbox" data-toggle="showJoistNumbers" checked /> Joist numbers</label>
+        <label class="inline"><input type="checkbox" data-toggle="showBeams" checked /> Beams</label>
+        <label class="inline"><input type="checkbox" data-toggle="showExistingPiers" checked /> Existing piers</label>
+        <label class="inline"><input type="checkbox" data-toggle="showRecommendedPiers" checked /> Recommended piers</label>
+        <label class="inline"><input type="checkbox" data-toggle="showBand" checked /> Band board</label>
+        <label class="inline"><input type="checkbox" data-toggle="showHeatmap" checked /> Elevation heatmap</label>
+        <label class="inline"><input type="checkbox" data-toggle="showDims" checked /> Dimensions</label>
+        <button class="btn btn-ghost" id="btn-download-svg" type="button">Download SVG</button>
+      </div>
+
+      <div id="drawing-host" class="drawing-host"></div>
+
+      <div class="panel-foot">
+        <button class="btn btn-ghost" data-prev="analysis" type="button">&larr; Back</button>
+        <button class="btn btn-primary" data-next="instructions" type="button">Next: Instructions &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP 7: INSTRUCTIONS ============ -->
+    <section class="step-panel" data-panel="instructions" hidden>
+      <header class="panel-head">
+        <h2>Step-by-Step Instructions</h2>
+        <p>Generated from your inputs. Every joist, every pier, every band section &mdash; in order.</p>
+      </header>
+      <div id="instructions-host"></div>
+      <div class="panel-foot">
+        <button class="btn btn-ghost" data-prev="drawing" type="button">&larr; Back</button>
+        <button class="btn btn-primary" data-next="report" type="button">Next: Report &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP 8: REPORT ============ -->
+    <section class="step-panel" data-panel="report" hidden>
+      <header class="panel-head">
+        <h2>Final Report</h2>
+        <p>Print-friendly summary &mdash; diagnostic findings, measurements, drawing, instructions, and material list.</p>
+      </header>
+      <div class="panel-foot top">
+        <button class="btn btn-primary" id="btn-print" type="button">Print / Save PDF</button>
+      </div>
+      <div id="report-host" class="report-host"></div>
+      <div class="panel-foot">
+        <button class="btn btn-ghost" data-prev="instructions" type="button">&larr; Back</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <small>FoundationTool &mdash; data stays in your browser. Not a substitute for a stamped engineering report.</small>
+  </footer>
+
+  <!-- Modules loaded in dependency order -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/diagnostics.js"></script>
+  <script src="js/measurements.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/drawing.js"></script>
+  <script src="js/instructions.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
