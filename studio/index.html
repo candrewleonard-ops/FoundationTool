@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forge Studio — AI blueprint → assembly → physics</title>
+  <link rel="stylesheet" href="css/studio.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="brand">⚙ Forge Studio</div>
+    <div class="subtitle">AI blueprint → 3D assembly → binding rules → torque &amp; stress</div>
+    <div class="header-controls">
+      <label>Example
+        <select id="example"></select>
+      </label>
+      <button id="build" class="primary">Build ⏎</button>
+    </div>
+  </header>
+
+  <main>
+    <aside id="left">
+      <h2>Blueprint <span class="fine">(JSON — paste what your AI wrote)</span></h2>
+      <textarea id="editor" spellcheck="false"></textarea>
+      <div id="status"></div>
+      <h2>Binding rules</h2>
+      <div id="rules" class="fine"></div>
+    </aside>
+
+    <section id="center">
+      <div id="viewport"></div>
+      <div id="toolbar">
+        <button id="play">⏸ Pause</button>
+        <label>Explode
+          <input id="explode" type="range" min="0" max="1.6" step="0.01" value="0" />
+        </label>
+        <label class="check"><input id="stress-toggle" type="checkbox" /> Stress view</label>
+        <label class="check"><input id="show-joints" type="checkbox" checked /> Joint markers</label>
+      </div>
+      <div id="selection" class="fine">Click a part for details.</div>
+    </section>
+
+    <aside id="right">
+      <h2>Analysis</h2>
+      <div id="analysis"></div>
+      <div class="legend">
+        <h3>Stress scale</h3>
+        <div class="gradient"></div>
+        <div class="gradient-labels"><span>0%</span><span>yield →</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
