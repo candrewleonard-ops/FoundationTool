@@ -1,0 +1,7 @@
+# python3 -m pip install -r forge/requirements.txt
+# If fpdf2 import panics on Debian's old python3-cryptography, run:
+#   pip install --ignore-installed cryptography
+build123d>=0.10
+matplotlib>=3.8
+fpdf2>=2.7
+numpy>=1.26
